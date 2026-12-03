@@ -1,0 +1,138 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 12px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: radial-gradient(circle at 30% 20%, #8a6a52, #4a3428 55%, #24180f);
+}
+
+/* Kalkulator dan riwayat bersebelahan */
+.wadah { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px; }
+
+.kalkulator {
+  width: 420px;
+  max-width: 100%;
+  padding: 22px;
+  border-radius: 26px 26px 38px 38px;
+  background: linear-gradient(155deg, #4a4d53, #2a2c31 45%, #1b1d21);
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.22), inset 0 -4px 6px rgba(0,0,0,.55),
+              0 8px 0 #101114, 0 28px 45px rgba(0,0,0,.55);
+}
+
+.kepala { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.merek { color: #e6dcc3; font-weight: 700; letter-spacing: 3px; font-size: 15px; }
+.seri { color: #9a9da4; font-size: 11px; margin-top: 2px; }
+
+.surya { display: flex; gap: 2px; padding: 3px; background: #111; border-radius: 4px; }
+.surya i { width: 22px; height: 26px; background: linear-gradient(135deg, #5a3b35, #2b1c1f 60%, #4a302d); }
+
+.lcd {
+  margin-bottom: 18px;
+  padding: 8px 12px;
+  border: 6px solid #121316;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #a9bc98, #c2d3ae);
+  box-shadow: inset 0 4px 10px rgba(0,0,0,.35);
+  color: #1d2a1b;
+  font-family: Consolas, "Courier New", monospace;
+}
+#info { height: 18px; font-size: 12px; text-align: right; opacity: .75; overflow: hidden; white-space: nowrap; }
+#layar {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: bold 30px Consolas, "Courier New", monospace;
+  text-align: right;
+}
+
+.tombol-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px 11px; }
+
+.tombol-grid button {
+  height: 48px;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 600;
+  color: #2a2a2a;
+  --tepi: #a39e92;
+  background: linear-gradient(180deg, #fbf8f0, #dcd6c8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 5px 0 var(--tepi), 0 8px 9px rgba(0,0,0,.45);
+  transition: transform .06s, box-shadow .06s, filter .15s;
+}
+.tombol-grid button:hover { filter: brightness(1.08); }
+.tombol-grid button:active,
+.tombol-grid button.ditekan {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--tepi), 0 2px 4px rgba(0,0,0,.45);
+}
+button:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+
+.tombol-grid .ilmiah   { color: #fff; font-size: 16px; --tepi: #172c40; background: linear-gradient(180deg, #4d7396, #2f5070); }
+.tombol-grid .operator { color: #fff; font-size: 24px; --tepi: #8f5310; background: linear-gradient(180deg, #f6ad45, #d9821c); }
+.tombol-grid .hapus    { color: #fff; font-size: 16px; --tepi: #6e1f1c; background: linear-gradient(180deg, #cf5a50, #a5352f); }
+.tombol-grid .sama     { color: #fff; font-size: 24px; --tepi: #1f5236; background: linear-gradient(180deg, #55a878, #33805a); }
+.tombol-grid .nol      { grid-column: span 2; }
+
+/* Panel riwayat bergaya kertas struk */
+.panel-riwayat {
+  width: 280px;
+  max-width: 100%;
+  padding: 22px 20px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fffdf6, #f3eddc);
+  box-shadow: 0 20px 35px rgba(0,0,0,.45);
+  color: #3b3228;
+}
+.panel-riwayat h2 { font-size: 20px; }
+.keterangan { font-size: 12px; color: #7d7263; padding-bottom: 10px; border-bottom: 2px dashed #bfb49d; }
+
+#daftar-riwayat { list-style: none; min-height: 265px; font-family: Consolas, "Courier New", monospace; }
+#daftar-riwayat li { padding: 8px 0; border-bottom: 1px dashed #cfc5b0; text-align: right; word-break: break-all; }
+#daftar-riwayat li button { width: 100%; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-align: right; }
+#daftar-riwayat li button:hover { color: #b5651d; }
+#daftar-riwayat small { display: block; color: #8b8071; }
+#daftar-riwayat strong { font-size: 17px; }
+#daftar-riwayat .kosong { text-align: center; color: #9b907f; border: 0; padding-top: 40px; }
+
+#hapus-riwayat { width: 100%; margin-top: 12px; padding: 9px; border: 1px solid #a5352f; border-radius: 8px; background: transparent; color: #a5352f; cursor: pointer; }
+#hapus-riwayat:hover { background: #a5352f; color: #fff; }
+.petunjuk { margin-top: 14px; font-size: 11px; line-height: 1.7; color: #7d7263; }
+
+/* Layar dua baris */
+#status { height: 16px; font-size: 11px; text-align: left; }
+#rumus { height: 24px; font-size: 15px; text-align: right; white-space: nowrap; overflow: hidden; }
+
+/* Grid 6 kolom (fungsi) dan 5 kolom (angka) */
+.papan { display: grid; gap: 16px; }
+.tombol-grid.enam { grid-template-columns: repeat(6, 1fr); gap: 11px 8px; }
+.tombol-grid.lima { grid-template-columns: repeat(5, 1fr); }
+.tombol-grid.enam button { height: 38px; font-size: 14px; padding: 0; }
+.tombol-grid .mode { color: #fff; --tepi: #25262a; background: linear-gradient(180deg, #70737b, #4b4e55); }
+.tombol-grid .mode.aktif { color: #2a2000; --tepi: #8a6d0c; background: linear-gradient(180deg, #ffe27a, #e8bd2c); }
+.tombol-grid .kecil { font-size: 16px; }
+
+#tema { width: 100%; margin: 8px 0; padding: 8px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+
+/* Mode terang */
+body.terang { background: radial-gradient(circle at 30% 20%, #fbf3e6, #e3cfb5 60%, #c9ac8a); }
+body.terang .kalkulator { background: linear-gradient(155deg, #f4f5f7, #cfd2d8 55%, #b4b8c0); box-shadow: inset 0 2px 1px #fff, 0 8px 0 #868a93, 0 28px 45px rgba(70,45,25,.35); }
+body.terang .merek { color: #25282e; }
+body.terang .seri { color: #555a63; }
+/* Panel riwayat ikut gelap pada mode gelap */
+body:not(.terang) .panel-riwayat { background: linear-gradient(180deg, #34322f, #262422); color: #eee5d3; }
+body:not(.terang) .panel-riwayat :is(.keterangan, .petunjuk, small, .kosong) { color: #b5ab99; }
+body:not(.terang) #hapus-riwayat { color: #ff9c92; }
+
+@media (max-width: 440px) {
+  .kalkulator { padding: 14px; }
+  .tombol-grid.enam { gap: 10px 5px; }
+  .tombol-grid.enam button { font-size: 12px; }
+}

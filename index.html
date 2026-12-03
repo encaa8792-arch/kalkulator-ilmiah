@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Ilmiah Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wadah">
+    <section class="kalkulator" aria-label="Kalkulator">
+      <header class="kepala">
+        <div>
+          <p class="merek">ILMIAH PRO</p>
+          <p class="seri">SX-991 · scientific</p>
+        </div>
+        <div class="surya" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </header>
+
+      <div class="lcd">
+        <div id="status">DEG</div>
+        <div id="rumus"></div>
+        <input type="text" id="layar" value="0" readonly tabindex="-1" aria-label="Hasil" aria-live="polite">
+      </div>
+
+      <div class="papan">
+        <div class="tombol-grid enam">
+          <button class="mode" data-aksi="shift" id="shift" aria-pressed="false">SHIFT</button>
+          <button class="mode" data-aksi="sudut" id="sudut">DEG</button>
+          <button class="mode" data-aksi="mc">MC</button>
+          <button class="mode" data-aksi="mr">MR</button>
+          <button class="mode" data-aksi="mplus">M+</button>
+          <button class="mode" data-aksi="mminus">M−</button>
+          <button class="ilmiah" data-token="sin(" data-shift="asin(" data-label="sin" data-label-shift="sin⁻¹">sin</button>
+          <button class="ilmiah" data-token="cos(" data-shift="acos(" data-label="cos" data-label-shift="cos⁻¹">cos</button>
+          <button class="ilmiah" data-token="tan(" data-shift="atan(" data-label="tan" data-label-shift="tan⁻¹">tan</button>
+          <button class="ilmiah" data-token="asin(">sin⁻¹</button>
+          <button class="ilmiah" data-token="acos(">cos⁻¹</button>
+          <button class="ilmiah" data-token="atan(">tan⁻¹</button>
+          <button class="ilmiah" data-token="²" data-shift="³" data-label="x²" data-label-shift="x³">x²</button>
+          <button class="ilmiah" data-token="^">xʸ</button>
+          <button class="ilmiah" data-token="√(" data-shift="∛(" data-label="√" data-label-shift="∛">√</button>
+          <button class="ilmiah" data-token="ʸ√">ⁿ√x</button>
+          <button class="ilmiah" data-token="log(" data-shift="10^(" data-label="log" data-label-shift="10ˣ">log</button>
+          <button class="ilmiah" data-token="ln(" data-shift="e^(" data-label="ln" data-label-shift="eˣ">ln</button>
+          <button class="ilmiah" data-token="(">(</button>
+          <button class="ilmiah" data-token=")">)</button>
+          <button class="ilmiah" data-token="π">π</button>
+          <button class="ilmiah" data-token="e">e</button>
+          <button class="ilmiah" data-token="!">n!</button>
+          <button class="ilmiah" data-token="⁻¹">1/x</button>
+        </div>
+        <div class="tombol-grid lima">
+          <button class="angka" data-token="7">7</button>
+          <button class="angka" data-token="8">8</button>
+          <button class="angka" data-token="9">9</button>
+          <button class="hapus" data-aksi="del">DEL</button>
+          <button class="hapus" data-aksi="bersih">AC</button>
+          <button class="angka" data-token="4">4</button>
+          <button class="angka" data-token="5">5</button>
+          <button class="angka" data-token="6">6</button>
+          <button class="operator" data-token="×">×</button>
+          <button class="operator" data-token="÷">÷</button>
+          <button class="angka" data-token="1">1</button>
+          <button class="angka" data-token="2">2</button>
+          <button class="angka" data-token="3">3</button>
+          <button class="operator" data-token="+">+</button>
+          <button class="operator" data-token="-">−</button>
+          <button class="angka" data-token="0">0</button>
+          <button class="angka" data-token=".">.</button>
+          <button class="angka kecil" data-token="E">EXP</button>
+          <button class="angka kecil" data-token="Ans">Ans</button>
+          <button class="sama" data-aksi="hasil">=</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel-riwayat">
+      <h2>Riwayat</h2>
+      <button id="tema">Mode terang / gelap</button>
+      <p class="keterangan">5 perhitungan terakhir</p>
+      <ol id="daftar-riwayat"></ol>
+      <button id="hapus-riwayat">Hapus riwayat</button>
+      <p class="petunjuk">
+        <b>Keyboard:</b> angka dan + − * / ^ ( ) . !<br>
+        Enter = hasil · Backspace = DEL · Esc = AC<br>
+        S = sin · O = cos · T = tan · R = √ · Q = x²<br>
+        G = log · L = ln · P = π · E = e · A = Ans · D = DEG/RAD
+      </p>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
